@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    direction: rtl;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F4F6F9;
+    color: #0F172A;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.telegram-bg {
+  background-color: #E6EBEE;
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px),
+    radial-gradient(#CBD5E1 1px, #E6EBEE 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
