@@ -1,142 +1,149 @@
 # REBH | رِبح
 
-**Vehicle Dealership & Import Operations Management Platform**
+**Vehicle Dealership & Import Operations Management ERP**
 
-REBH (رِبح) is a financial and operational management system built for automotive dealerships, vehicle traders, and car importers operating in Arabic (RTL) markets with Egyptian Pound (EGP) accounting.
-
-It replaces fragmented spreadsheets, disconnected notebooks, and manual profit calculations with a unified system that tracks every vehicle from purchase and customs clearance through preparation, reservation, sale, installment collection, and net capital reporting. Dealership owners gain real-time visibility into cash liquidity, supplier balances, customer receivables, and inventory capital turnover.
-
-> **Important Distinction:** This repository hosts the **public interactive frontend demo** of REBH. The complete commercial REBH product is an offline-first Windows desktop application (Electron + Node.js + SQLite) with a full accounting engine, role-based access control, and local backup/recovery.
+REBH is a commercial vehicle dealership management ERP designed for automotive showrooms, vehicle traders, and car importers. This public repository showcases the interactive frontend demo and product overview; the complete commercial desktop application is distributed separately.
 
 ---
 
-## Live Demo
+## 1. The Problem REBH Solves
+
+Automotive dealerships and import traders frequently operate across fragmented spreadsheets, paper notebooks, and disconnected messaging threads. This leads to:
+
+- **Unclear true vehicle cost:** Purchase prices, customs duties, shipping, and workshop preparation costs are tracked separately from the vehicle record, obscuring actual profit margins.
+- **Disconnected supplier and customer ledgers:** Partial payments, deposits, checks, and installment schedules are difficult to reconcile against cashboxes.
+- **Limited capital visibility:** Owners struggle to answer basic daily questions such as how much cash is on hand, how much capital is tied up in inventory, and which models tie up capital longest.
+
+---
+
+## 2. Target Audience
+
+- **Independent and multi-branch car dealerships** managing local and imported inventory.
+- **Vehicle traders and importers** tracking vehicles from transit and customs clearance through preparation and sale.
+- **Showroom owners and operations managers** who need Arabic (RTL) workflows and Egyptian Pound (EGP) accounting with strict visibility controls when sharing screens with guests or staff.
+
+---
+
+## 3. Live Demo
 
 **[Open Live Interactive Demo](https://car-prototype-mu.vercel.app)**
 
-This live deployment is an interactive frontend prototype running entirely on in-memory mock data in the browser. It demonstrates the core user interface, Arabic RTL workflows, and interactive calculators of REBH, rather than the complete commercial desktop system.
+> This live deployment is an **interactive frontend prototype** running on in-memory sample data in the browser. It demonstrates the user interface and core workflows of REBH and does **not** represent the complete commercial desktop ERP.
 
 ---
 
-## Quick Start
+## 4. Demo Limitations
 
-**Prerequisites:** Node.js (v20+ recommended; Node 24 used in CI) and npm.
+This public demo intentionally excludes backend persistence, multi-user authentication, and commercial desktop modules:
 
-Clone the repository, install dependencies, and start the local development server in one command:
+- **In-memory state only:** Changes (adding cars, recording sales, supplier payments, or expenses) reset on page reload.
+- **Simulated integrations:** Backup/restore actions and the Telegram bot modal use local mock responses rather than live external services or persistent database snapshots.
+- **Simplified workflows:** Advanced commercial modules (installments, multi-cashbox accounting, technical inspections, QR labeling, and role-based access control) are not active in the browser demo.
+
+See [DEMO_LIMITATIONS.md](./DEMO_LIMITATIONS.md) for the full breakdown.
+
+---
+
+## 5. Verified Product Features
+
+The matrix below distinguishes capabilities verified in the **complete commercial REBH desktop product** from what is available in **this public demo**:
+
+| Feature | Commercial Product | Public Demo | Evidence | Status |
+|---|---|---|---|---|
+| **Vehicle inventory management** | Full catalog, status lifecycle, cost aggregation | Interactive catalog, status filter tabs, 4-step add wizard | Commercial ERP implementation & test suite; live demo UI | `VERIFIED` |
+| **Detailed vehicle profiles** | Full specs, purchase/cost breakdown, profit calculator | Vehicle profile + live Smart Sale Calculator | Commercial ERP implementation & test suite; live demo UI | `VERIFIED` |
+| **Vehicle technical inspection reports** | 12-point RTL inspection report, approval locking, cost linkage | Not included | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Car photographs** | Multi-photo gallery, binary validation, atomic replacement | Stylized SVG vehicle illustrations | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Vehicle timeline** | Unified read-only lifecycle & cost event timeline | Not included | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Purchase and sales operations** | Cash, deferred, reservations/deposits, trade-ins, commissions, reversals | Purchase wizard & cash sale confirmation in memory | Commercial ERP implementation & test suite; partial in demo | `VERIFIED` |
+| **Customer management** | Customer profiles, leads, phone normalization, conversion | Not included (buyer name optional on sale) | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Supplier management** | Profiles, running-balance ledger, advances, settlements | Supplier switcher, add supplier, payment recording, ledger | Commercial ERP implementation & test suite; live demo UI | `VERIFIED` |
+| **Payment tracking** | Supplier payments, customer collections, checks, installments | Supplier payments & quick collect/pay modals | Commercial ERP implementation & test suite; partial in demo | `VERIFIED` |
+| **Financial reports** | Net working capital, turnover, partner/cashbox/overdue-transfer reports | Net capital banner, period KPIs, turnover bar chart | Commercial ERP implementation & test suite; partial in demo | `VERIFIED` |
+| **Cashboxes** | Multi-cashbox, bank accounts, transfers, daily closings, trial balance | Single net cash balance KPI in memory | Commercial ERP implementation & test suite; partial in demo | `VERIFIED` |
+| **Expenses and maintenance** | General vs. vehicle-specific costs, recurring expenses | General expenses ledger & add-expense modal | Commercial ERP implementation & test suite; partial in demo | `VERIFIED` |
+| **Customer-source analytics** | Lead-to-sale source attribution, campaign cost, CAC | Not included | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Sales-source analytics** | Conversion & profit analytics by acquisition channel | Not included | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Vehicle QR codes** | Permanent per-vehicle QR labels, batch print, redacted public view | Not included | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Business Health Check** | Automated inventory, liability, sales & data-integrity diagnostics | Not included | Commercial ERP implementation & test suite | `NOT AVAILABLE IN DEMO` |
+| **Backup and restore** | Consistent local snapshots, integrity verification, pre-restore safety copy | Simulated UI button with toast feedback | Commercial ERP implementation & test suite | `PARTIALLY VERIFIED` |
+| **Update management** | Signed package verification & staging | Not included | Commercial staging verified; live installer rollback unexecuted in test env | `PARTIALLY VERIFIED` |
+| **Telegram management bot** | Local polling bot, 5 Arabic quick queries, scheduled summaries & alerts | Interactive mobile chat simulator modal | Commercial bot verified with mocked HTTP; live API requires real token | `PARTIALLY VERIFIED` |
+
+---
+
+## 6. Screenshots
+
+Dedicated static screenshots are not committed to this repository yet. You can inspect all implemented demo screens directly in the **[Live Interactive Demo](https://car-prototype-mu.vercel.app)**, including:
+
+- Main Dashboard (`الرئيسية`) with Guest Mode (`وضع الضيف`) masking
+- Cars Inventory (`قائمة السيارات`) and 4-Step Add Vehicle Wizard
+- Vehicle Profile & Smart Sale Calculator (`الحاسبة الذكية`)
+- Supplier Statement (`ملف المورد وكشف الحساب`)
+- Reports & Capital Turnover Analytics (`التقارير والتحليلات الذكية`)
+- System Settings & Interactive Telegram Bot Simulator (`بوت تليجرام`)
+
+---
+
+## 7. How to Run the Public Demo Locally
+
+**Prerequisites:** Node.js (v20+ recommended) and npm.
+
+Install dependencies and start the Vite development server:
 
 ```bash
 npm install && npm run dev
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173`) in your browser.
+Open the local URL displayed in the terminal (typically `http://localhost:5173`).
 
 ---
 
-## Tests & CI
+## 8. Testing & Quality Evidence
 
 [![CI](https://github.com/Eng-Hegazy/car-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/Eng-Hegazy/car-prototype/actions/workflows/ci.yml)
 
-- **Build & Typecheck Command:** `npm run build` (runs `tsc -b && vite build`)
-- **Lint Command:** `npm run lint` (runs `oxlint`)
-- **Automated Test Suite:** Not included in this public frontend demo (`package.json` in this demo repository contains `dev`, `build`, `lint`, and `preview` scripts only). The complete commercial desktop product maintains a separate Vitest suite (`vitest run`) covering backend accounting, RBAC, backup/restore, and Telegram bot logic.
+- **Automated Test Suite:** No automated unit or integration test suite is currently configured in this public demo repository (`package.json` includes `dev`, `build`, `lint`, and `preview` scripts only).
+- **Linting:** `npm run lint` (runs `oxlint`).
+- **Typecheck & Build:** `npm run build` (runs `tsc -b && vite build`).
+- **GitHub Actions CI:** The workflow in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs `npm ci`, `npm run lint`, and `npm run build` on every push and pull request to `main`.
 
-**What the CI workflow verifies (`.github/workflows/ci.yml`):**
-On every push and pull request to `main`, GitHub Actions runs on `ubuntu-latest` with Node.js 24 to execute:
-1. `npm ci` — deterministic dependency installation.
-2. `npm run lint` — static linting via `oxlint`.
-3. `npm run build` — TypeScript compilation (`tsc -b`) and Vite production bundling (`vite build`).
+> The complete commercial REBH desktop product maintains its own separate automated test suite covering accounting invariants, security permissions, backup/restore, and end-to-end workflows.
 
 ---
 
-## Complete Product Capabilities vs. Public Demo
+## 9. High-Level Architecture
 
-The table below distinguishes what you can interact with in **this public demo** from what is implemented in **the complete commercial REBH desktop system** (v2.1.0):
-
-| Category | Capability | Public Demo | Complete REBH Product |
-|---|---|---|---|
-| **Vehicle Inventory & Lifecycle** | Vehicle catalog, status filtering (`في الطريق`, `في الجمرك`, `جاهزة للبيع`, `محجوزة`, `مباعة`), 4-step purchase wizard | Available (in-memory mock state) | Implemented & verified |
-| **Vehicle Costs & Profit** | Purchase price, customs, shipping, prep costs, live Smart Sale Calculator (`الحاسبة الذكية`) | Available (client-side calculation) | Implemented & verified (non-mutating preview + atomic sale commit) |
-| **Vehicle Timeline & Media** | Multi-photo gallery, primary photo, binary magic-byte validation, unified lifecycle timeline | Not in demo | Implemented & verified |
-| **Technical Inspections** | 12-point Arabic RTL inspection report, locked approved reports, repair cost linkage | Not in demo | Implemented & verified |
-| **QR Codes & Mobile Upload** | Permanent `qr_token` per vehicle, RTL label & batch printing, mobile QR photo upload, redacted public QR view | Not in demo | Implemented & verified |
-| **Sales & Purchases** | Cash, partial/deferred sales, reservations & deposits, trade-ins, broker commissions, reversals | Partial (cash sale & purchase wizard in demo) | Implemented & verified |
-| **Installments & Collection** | Contract-specific delivery conditions, FIFO allocation preview, rescheduling, reversals | Not in demo | Implemented & verified |
-| **Financial Management** | Net working capital equation (`فلوسي فين النهارده؟`), general expenses, multi-cashbox, bank accounts, checks, double-entry journal & trial balance | Partial (net worth banner, quick cash actions, expenses ledger in demo) | Implemented & verified |
-| **Customers & Suppliers** | Supplier profiles, running-balance statement, payments, customer CRM, leads, phone normalization | Partial (suppliers & statement in demo) | Implemented & verified |
-| **Analytics & Reporting** | Capital turnover (`سرعة دوران الفلوس`), period KPIs, customer acquisition source & CAC analytics, Business Health Check | Partial (turnover chart & period KPIs in demo) | Implemented & verified |
-| **Security & Access Control** | Guest Mode (`وضع الضيف`) numeric masking, salted `scrypt` auth, endpoint RBAC (`requirePerm`), super-admin account protection | Partial (UI Guest Mode toggle in demo) | Implemented & verified |
-| **Backup & Recovery** | `VACUUM INTO` consistent `.db` snapshots, SHA-256 verification, pre-restore safety backup, attachments archive | Simulated UI action in demo | Implemented & verified |
-| **Telegram Integration** | Interactive bot simulator with 5 Arabic quick-reply queries & instant alerts | Simulated UI modal in demo | Implemented; live `api.telegram.org` delivery requires real bot token (verified with mocked transport) |
-| **Desktop Packaging & Updates** | Windows NSIS & portable `.exe`, SHA-256/Ed25519 update staging | Not in demo | Update staging implemented; clean Windows VM install, Win32 native dialogs, and live silent update execution remain unverified/incomplete |
-| **Commercial Licensing** | Offline license validation / license server | Not in demo | Not implemented / UNVERIFIED |
+- **Public Demo (This Repository):** A client-side single-page application built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Lucide React**, and **Vite**, using React Context for ephemeral in-memory state.
+- **Complete Commercial Product (Distributed Separately):** An offline-first Windows desktop application built on **Electron**, **Node.js**, **TypeScript**, **SQLite**, and **Vite**, separating presentation, local desktop hosting, deterministic accounting services, and relational persistence.
 
 ---
 
-## Technology Stack
+## 10. Engineering Decisions & Why
 
-### Public Demo Stack (This Repository)
-- **UI Framework:** React 19 (`react`, `react-dom`)
-- **Language:** TypeScript (`~7.0.2`)
-- **Build Tool:** Vite (`^8.4.0`)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`, `tailwindcss`)
-- **Icons:** `lucide-react`
-- **Linting:** `oxlint`
-- **State:** React Context (`RebhContext`) with local in-memory mock data (no backend or database)
-
-### Complete Commercial REBH Desktop Architecture (Reference)
-- **Desktop Shell:** Electron (Main + sandboxed Preload with IPC origin verification)
-- **Backend Runtime:** Node.js 24 (`node:http` local API bound to `127.0.0.1`)
-- **Database:** SQLite via Node.js built-in `node:sqlite` (`DatabaseSync`) with WAL mode, foreign keys enforced, and versioned SQL migrations
-- **Frontend:** React 19 + TypeScript + Tailwind CSS v4 + Vite
+1. **Deterministic Business Logic Over AI Calculations:** All profit margins, supplier balances, and capital equations are computed with explicit deterministic code rather than AI models, preventing rounding drift or non-reproducible financial figures.
+2. **Atomic Financial Operations & Non-Destructive Corrections:** In the commercial product, financial mutations execute atomically and corrections are recorded as auditable reversal entries rather than hard deletes, preserving an intact financial audit trail.
+3. **Historical Snapshot Isolation:** Commercial transactions snapshot applicable rates and partner terms at the time of execution so later configuration changes never retroactively alter closed deals.
+4. **Offline-First Local Data Ownership:** The commercial desktop edition keeps dealership records locally on the customer's machine outside the application installation directory, ensuring upgrades do not overwrite operational data and core workflows remain functional without internet access.
+5. **Screen-Sharing Privacy (Guest Mode):** Dealership staff frequently show inventory screens to walk-in buyers; **Guest Mode (`وضع الضيف`)** masks sensitive purchase costs, margins, and cash balances across the interface.
 
 ---
 
-## Engineering Decisions & Philosophy
+## 11. Security & Privacy
 
-The complete REBH system was designed around strict financial reliability and offline-first dealership operations:
-
-### 1. Explicit Business Logic Over AI-Driven Calculations
-- **What was decided:** All profit margins, remaining supplier balances, installment FIFO allocations, partner share snapshots, and net capital equations are computed by deterministic TypeScript accounting functions (`backend/services/accounting.ts`), never by generative AI.
-- **Why:** Dealership accounting requires exact, reproducible arithmetic.
-- **Problem prevented:** Eliminates hallucinated figures, rounding drift, and non-reproducible ledger totals.
-
-### 2. Atomic Financial Transactions & Immutable Ledger
-- **What was decided:** Every financial mutation runs inside a single SQLite `BEGIN IMMEDIATE ... COMMIT / ROLLBACK` transaction. Financial records are never hard-deleted; cancellations and corrections append reversal entries (`reversal_of_id`, `reversal_reason`).
-- **Why:** Partial writes during power loss or mid-operation errors corrupt cashbox and supplier balances.
-- **Problem prevented:** Prevents orphan payments, negative drift, and untraceable deletions in audit trails.
-
-### 3. Historical Snapshot Isolation
-- **What was decided:** Transactions store point-in-time snapshots of exchange rates and partner profit-sharing percentages, and disabling optional modules in Settings never deletes historical records.
-- **Why:** Dealerships frequently change partner terms, exchange rates, or active features over time.
-- **Problem prevented:** Prevents retroactive recalculation and corruption of closed historical deals.
-
-### 4. Local-First Desktop Architecture & External Data Directory
-- **What was decided:** Production Windows builds store the SQLite database, backups, and uploaded vehicle attachments outside the application installation directory (`%APPDATA%\rebh-app\rebh-data\`), paired with automated schema migrations on startup.
-- **Why:** Reinstalling or upgrading a Windows desktop app must never risk dealership financial records.
-- **Problem prevented:** Prevents data loss during application upgrades or uninstall/reinstall cycles.
-
-### 5. Defense-in-Depth Access Control & Guest Privacy
-- **What was decided:** Role-based permissions are enforced at every backend HTTP route (no implicit bypasses), Electron IPC handlers verify `event.senderFrame?.url` with `sandbox: true`, public QR endpoints redact all purchase costs/profits/suppliers, and Guest Mode (`وضع الضيف`) masks sensitive financial figures across UI and API responses.
-- **Why:** Dealership showrooms have sales staff, guests, and owners sharing screens or devices.
-- **Problem prevented:** Prevents unauthorized cost/profit disclosure to customers or privilege escalation across staff accounts.
-
-### 6. Crash-Safe Backups & Offline Queueing
-- **What was decided:** Backups use SQLite `VACUUM INTO` for WAL-consistent snapshots with SHA-256 verification and automatic `pre_restore` safety backups before any restore. Scheduled Telegram alerts queue locally when offline and retry when connectivity returns.
-- **Why:** Showrooms often operate with unstable internet connections or unexpected power interruptions.
-- **Problem prevented:** Prevents corrupt half-written backup files and lost operational notifications.
+- All data in this public demo is fictional placeholder data.
+- Production source maps are disabled by default in the Vite build configuration.
+- For vulnerability reporting and demo data boundaries, see [SECURITY_AND_PRIVACY.md](./SECURITY_AND_PRIVACY.md).
 
 ---
 
-## Architecture & Quality Overview
+## 12. Commercial Product Availability
 
-- **High-Level Architecture:** The public demo is a self-contained single-page React application (`src/pages/`, `src/components/`, `src/context/RebhContext.tsx`). The complete REBH product extends this UI into a Modular Monolith with Electron + local `node:http` API + `node:sqlite`.
-- **Testing Strategy:** This demo validates code quality via `oxlint` and `tsc -b && vite build`. The complete REBH product separates unit, financial reconciliation, RBAC security red-team, backup/restore, and lifecycle E2E tests under Vitest.
-- **Known Limitations:**
-  - **Public Demo Scope:** Data in this demo resets on page reload; there is no persistent database, user authentication backend, or live Telegram Bot API connection.
-  - **Complete Desktop Product Gaps:** Live `api.telegram.org` delivery requires a user-supplied bot token; Windows WinRT OCR requires runtime Windows execution; clean Windows 10/11 VM installation, interactive Win32 native Save/Open dialog click-through, live silent NSIS updater rollback, and Authenticode code signing remain unverified/incomplete in the commercial release baseline.
+REBH is a commercial vehicle dealership management ERP. This public repository provides a frontend demonstration and architectural overview only. The complete Windows desktop ERP, backend accounting engine, database migrations, and deployment tooling are proprietary and distributed separately.
 
 ---
 
-## Disclaimer
+## 13. Ownership & Contact
 
-All vehicle records, supplier names, phone numbers, chassis numbers, and financial figures in this public demo are fictional sample data created strictly for demonstration purposes.
+- **Rights & Usage:** See [OWNERSHIP_AND_USAGE.md](./OWNERSHIP_AND_USAGE.md) for intellectual property terms and demo usage boundaries.
+- **GitHub Maintainer:** [@Eng-Hegazy](https://github.com/Eng-Hegazy)
