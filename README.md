@@ -34,8 +34,8 @@ Automotive dealerships and import traders frequently manage operations across fr
 
 REBH centralizes the full dealership lifecycle into one Arabic (RTL) interface—connecting vehicle acquisition, landed cost tracking, sales margin calculation, supplier and customer ledgers, capital turnover analytics, and executive notifications.
 
-- **Public Demo (This Repository):** A client-side React showcase demonstrating the core UI, calculators, and simulated workflows using synthetic sample data.
-- **Complete Commercial Product (Distributed Separately):** An offline-first Windows desktop ERP powered by Electron, Node.js, TypeScript, and SQLite with full double-entry accounting, role-based access control, local backups, and desktop distribution.
+- **PUBLIC DEMO:** An interactive frontend demonstration with the functionality actually implemented in this repository using synthetic in-memory sample data.
+- **FULL COMMERCIAL PRODUCT:** A separate commercial Windows desktop ERP product (Electron, Node.js, TypeScript, SQLite, Vite) with full double-entry accounting, role-based access control, local backups, and additional modules not included in this public demo.
 
 ---
 
